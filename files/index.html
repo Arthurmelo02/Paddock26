@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paddock26 — F1 2026</title>
+<meta name="author" content="Arthur Melo">
+<meta name="description" content="Paddock26: classificação, calendário, circuitos e análise da temporada 2026 da Fórmula 1, com atualização automática.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="stylesheet" href="css/framework.css">
+<link rel="stylesheet" href="css/paddock.css">
+<link rel="stylesheet" href="css/melhorias.css">
+<script src="js/shell.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<header class="topbar">
+<div class="shell-container topbar-inner">
+<a class="brand" href="#inicio" aria-label="Paddock26, início"><img class="f1-logo" src="data:image/png;base64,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" alt="Logo da Fórmula 1" width="86" height="22"><span>PADDOCK</span>26</a>
+<nav aria-label="Principal" class="nav">
+<a href="#inicio" aria-current="true">Início</a>
+<a href="#noticias">Notícias</a>
+<a href="#classificacao">Classificação</a>
+<a href="#pilotos">Pilotos &amp; Equipes</a>
+<a href="#calendario">Calendário</a>
+<a href="#circuitos">Circuitos</a>
+<a href="#analise">Análise</a>
+<a href="#metodologia">Fontes</a>
+<a href="#jogo">Simulador</a>
+<a href="#contato">Contato</a>
+</nav>
+<div class="row gap-2">
+<button class="btn-ghost-d" id="btnLoginOpen" type="button">Entrar</button>
+</div>
+</div>
+</header>
+<div class="livebar"><div class="shell-container"><span id="liveState" data-k="off" role="status" aria-live="polite">Dados embutidos</span><button class="btn-ghost-d" type="button" id="btnRefresh">Atualizar agora</button></div></div>
+
+<main id="main">
+
+<section id="inicio" class="hero" aria-labelledby="heroTitle">
+<div class="hero-photo" aria-hidden="true"></div>
+<img class="hero-driver" alt="Retrato oficial de Andrea Kimi Antonelli com o macacão da Mercedes" width="480" height="600">
+<svg class="hero-art" hidden aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Monolugar vermelho em silhueta cruzando o grid de largada à noite, com rastro de velocidade, luz de contorno vermelha e flares de night race.">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#05060a"/><stop offset=".6" stop-color="#1a0a10"/><stop offset="1" stop-color="#0b0c0f"/>
+</linearGradient>
+<radialGradient id="flare" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="trail" x1="0" x2="1">
+<stop offset="0" stop-color="#e10600" stop-opacity="0"/><stop offset="1" stop-color="#ff5a52" stop-opacity=".9"/>
+</linearGradient>
+<pattern id="carbon" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#0d0f13"/><path d="M0 0L6 6M6 0L12 6M0 6L6 12M6 6L12 12" stroke="#1d2129" stroke-width="2"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="260" cy="180" r="180" fill="url(#flare)"/>
+<circle cx="1300" cy="140" r="240" fill="url(#flare)" opacity=".7"/>
+<g stroke="#ffd27a" stroke-width="2" opacity=".5"><line x1="260" y1="180" x2="60" y2="60"/><line x1="260" y1="180" x2="500" y2="40"/><line x1="1300" y1="140" x2="1500" y2="30"/></g>
+<rect y="620" width="1600" height="280" fill="url(#carbon)" opacity=".5"/>
+<path d="M0 640 L1600 640 L1600 900 L0 900Z" fill="#101217"/>
+<g fill="#ffffff" opacity=".5"><rect x="180" y="650" width="38" height="8"/><rect x="330" y="650" width="38" height="8"/><rect x="480" y="650" width="38" height="8"/><rect x="630" y="650" width="38" height="8"/></g>
+<rect x="700" y="594" width="1000" height="6" fill="#ffffff" opacity=".3"/>
+<rect x="380" y="700" width="1200" height="3" fill="#e10600" opacity=".6"/>
+<path d="M240 760 Q 800 720 1380 760" stroke="url(#trail)" stroke-width="16" fill="none" opacity=".55"/>
+<path d="M120 800 Q 780 760 1420 800" stroke="url(#trail)" stroke-width="6" fill="none" opacity=".45"/>
+<g transform="translate(560 560) scale(1.05)">
+<path d="M0 90 L60 52 Q140 30 220 46 L300 40 Q360 40 380 62 L440 70 Q470 74 470 92 L440 102 L60 110 Q0 110 0 90Z" fill="#c8102e"/>
+<path d="M60 52 Q140 30 220 46 L240 52 L120 74Z" fill="#0b0c0f"/>
+<path d="M170 46 L250 6 Q270 0 290 14 L300 40Z" fill="#c8102e"/>
+<circle cx="240" cy="30" r="14" fill="#0b0c0f"/>
+<path d="M234 22 Q242 18 248 24" stroke="#d4af37" stroke-width="3" fill="none"/>
+<rect x="382" y="58" width="82" height="16" fill="#0b0c0f"/>
+<rect x="-18" y="60" width="54" height="22" fill="#0b0c0f"/>
+<circle cx="90" cy="110" r="46" fill="#050506"/><circle cx="90" cy="110" r="22" fill="#22262e"/>
+<circle cx="380" cy="112" r="50" fill="#050506"/><circle cx="380" cy="112" r="24" fill="#22262e"/>
+<path d="M-6 96 Q-30 118 0 124" stroke="#ff5a52" stroke-width="5" fill="none"/>
+<rect x="150" y="82" width="80" height="6" fill="#ffffff" opacity=".7"/>
+</g>
+<path d="M1500 180 L1600 180" stroke="#39ff88" stroke-width="2" opacity=".5"/>
+<circle cx="1420" cy="700" r="2" fill="#fff"/><circle cx="1180" cy="620" r="1.5" fill="#fff"/><circle cx="400" cy="560" r="2" fill="#ffd27a"/>
+</svg>
+<div class="shell-container hero-body">
+<img class="hero-logo" src="data:image/png;base64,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" alt="Logo da Fórmula 1" width="135" height="34"><span class="eyebrow">Temporada 2026 · Rodada 22 de 24</span>
+<h1 id="heroTitle">Antonelli é <em>campeão</em> do mundo de F1 2026</h1>
+<p id="heroText">Aos 20 anos, o piloto da Mercedes conquista o título no GP do México (01/11/2026) com um 3º lugar. Mais jovem campeão da história, quebra a marca de Vettel (2010, 23 anos).</p>
+<div class="row gap-2 mt-3">
+<span class="status-pill" id="heroPill">Rodada 22 de 24 · 21 corridas disputadas</span>
+</div>
+<div class="season-bar">
+<div class="progress" role="progressbar" aria-label="Progresso da temporada" aria-valuemin="0" aria-valuemax="24" aria-valuenow="21"><span id="seasonFill"></span></div>
+<strong>21 de 24</strong>
+</div>
+<p class="muted-d text-xs mt-1">Barra de progresso: corridas disputadas sobre o total de etapas do calendário.</p>
+<div class="btn-row">
+<a class="btn-primary-d" href="#calendario">Ver calendário</a>
+<a class="btn-ghost-d" href="#classificacao">Ver classificação</a>
+</div>
+</div>
+</section>
+
+<section class="block grain" id="contagem" aria-labelledby="cdTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow" id="cdEyebrow">Próximo GP</span>
+<h2 id="cdTitle" class="mt-2">GP do Catar</h2>
+<p class="muted-d mb-0" id="cdSub">Lusail International Circuit, Lusail</p>
+</div>
+<p class="muted-d text-sm m-0" id="cdWhen"></p>
+</div>
+<div class="counter" id="countdown" aria-live="off">
+<div><strong id="cdD">00</strong><span>dias</span></div>
+<div><strong id="cdH">00</strong><span>horas</span></div>
+<div><strong id="cdM">00</strong><span>min</span></div>
+<div><strong id="cdS">00</strong><span>seg</span></div>
+</div>
+</div>
+</section>
+
+<section class="block" id="noticias" aria-labelledby="newsTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Destaques</span>
+<h2 id="newsTitle" class="mt-2">Notícias da temporada</h2>
+<p class="muted-d mb-0" id="newsLead">Destaques com fonte e data, filtráveis por categoria.</p>
+</div>
+</div>
+<div class="filter-row" role="group" aria-label="Filtrar notícias por categoria">
+<button class="tab-d" type="button" aria-pressed="true" data-nfilter="all">Todas</button>
+<button class="tab-d" type="button" aria-pressed="false" data-nfilter="titulo">Título</button>
+<button class="tab-d" type="button" aria-pressed="false" data-nfilter="classificacao">Classificação</button>
+<button class="tab-d" type="button" aria-pressed="false" data-nfilter="bastidores">Bastidores</button>
+</div>
+<div class="news" id="newsGrid"></div>
+</div>
+</section>
+
+<section class="block" aria-labelledby="galTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Galeria</span>
+<h2 id="galTitle" class="mt-2">Grandes Prêmios em imagens</h2>
+<p class="muted-d mb-0">Use as setas do teclado quando o carrossel estiver em foco; arraste no celular.</p>
+</div>
+</div>
+<div class="gallery" id="gallery" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Galeria de Grandes Prêmios e momentos da temporada">
+<div class="gallery-track" id="galTrack"></div>
+<div class="gallery-cap" aria-hidden="true"></div>
+</div>
+<div class="gallery-ctrl">
+<div class="row gap-2">
+<button class="btn-ghost-d" type="button" id="galPrev" aria-label="Slide anterior">‹ Anterior</button>
+<button class="btn-ghost-d" type="button" id="galPlay" aria-pressed="false">Pausar</button>
+<button class="btn-ghost-d" type="button" id="galNext" aria-label="Próximo slide">Próximo ›</button>
+</div>
+<div class="dots" id="galDots"></div>
+</div>
+</div>
+</section>
+
+<section class="block" id="classificacao" aria-labelledby="stTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Após Las Vegas (21/11/2026)</span>
+<h2 id="stTitle" class="mt-2">Classificação</h2>
+<p class="muted-d mb-0">Clique no cabeçalho de uma coluna para ordenar. Verstappen está 37 pontos à frente de Hamilton.</p>
+</div>
+</div>
+<div class="tabs-d" role="tablist" aria-label="Tipo de classificação">
+<button class="tab-d" role="tab" id="tabPil" aria-selected="true" aria-controls="panelPil" type="button">Pilotos</button>
+<button class="tab-d" role="tab" id="tabCon" aria-selected="false" aria-controls="panelCon" type="button">Construtores</button>
+</div>
+<div id="panelPil" role="tabpanel" aria-labelledby="tabPil" class="table-wrap">
+<table class="table-d" id="tblPil" aria-describedby="stTitle">
+<caption class="sr-only">Classificação de pilotos da temporada 2026</caption>
+<thead><tr>
+<th scope="col" data-key="pos" class="num" aria-sort="ascending">Pos.</th>
+<th scope="col" data-key="nome">Piloto</th>
+<th scope="col" data-key="nacionalidade" class="num">Nacionalidade</th>
+<th scope="col" data-key="equipe">Equipe</th>
+<th scope="col" data-key="vitorias" class="num">Vitórias</th>
+<th scope="col" data-key="pontos" class="num">Pontos</th>
+</tr></thead>
+<tbody id="bodyPil"></tbody>
+</table>
+</div>
+<div id="panelCon" role="tabpanel" aria-labelledby="tabCon" class="table-wrap" hidden>
+<table class="table-d" id="tblCon">
+<caption class="sr-only">Classificação de construtores da temporada 2026</caption>
+<thead><tr>
+<th scope="col" data-key="pos" class="num" aria-sort="ascending">Pos.</th>
+<th scope="col" data-key="nome">Equipe</th>
+<th scope="col" data-key="pontos" class="num">Pontos</th>
+<th scope="col" data-key="vitorias" class="num">Vitórias</th>
+</tr></thead>
+<tbody id="bodyCon"></tbody>
+</table>
+</div>
+<p class="muted-d text-xs mt-2">Classificações vêm de fontes públicas e podem divergir das tabelas oficiais. * Equipe cuja pontuação não constava na fonte: soma dos pontos dos pilotos.</p>
+</div>
+</section>
+
+<section class="block" id="pilotos" aria-labelledby="pvTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Grid 2026</span>
+<h2 id="pvTitle" class="mt-2">Pilotos &amp; Equipes</h2>
+<p class="muted-d mb-0">Busque por nome, equipe ou nacionalidade.</p>
+</div>
+<div class="field-d search-d">
+<label for="busca">Buscar</label>
+<input class="input-d" id="busca" type="search" placeholder="Ex.: Mercedes, Brasil, Verstappen" autocomplete="off">
+<small>Digite para filtrar os cards em tempo real.</small>
+</div>
+</div>
+<div class="chips" id="teamChips" role="group" aria-label="Filtrar pilotos por equipe"><button type="button" data-t="" aria-pressed="true">Todas</button><button type="button" data-t="Mercedes" aria-pressed="false" style="--c:#00d2be"><i></i>Mercedes</button><button type="button" data-t="Ferrari" aria-pressed="false" style="--c:#dc0000"><i></i>Ferrari</button><button type="button" data-t="Red Bull" aria-pressed="false" style="--c:#1e41ff"><i></i>Red Bull</button><button type="button" data-t="McLaren" aria-pressed="false" style="--c:#ff8000"><i></i>McLaren</button><button type="button" data-t="Racing Bulls" aria-pressed="false" style="--c:#6692ff"><i></i>Racing Bulls</button><button type="button" data-t="Alpine" aria-pressed="false" style="--c:#ff87bc"><i></i>Alpine</button><button type="button" data-t="Haas" aria-pressed="false" style="--c:#b6babd"><i></i>Haas</button><button type="button" data-t="Audi" aria-pressed="false" style="--c:#00e701"><i></i>Audi</button><button type="button" data-t="Williams" aria-pressed="false" style="--c:#00a0de"><i></i>Williams</button><button type="button" data-t="Aston Martin" aria-pressed="false" style="--c:#00a08f"><i></i>Aston Martin</button><button type="button" data-t="Cadillac" aria-pressed="false" style="--c:#c8a13a"><i></i>Cadillac</button></div>
+<div class="grid-cards" id="pilotGrid"></div>
+<div class="empty-d" id="pilotEmpty" hidden>Nenhum piloto encontrado para esta busca. Tente outro nome, equipe ou país.</div>
+</div>
+</section>
+
+<section class="block" id="calendario" aria-labelledby="calTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Calendário</span>
+<h2 id="calTitle" class="mt-2">Etapas e traçados</h2>
+<p class="muted-d mb-0">Mapas de traçado desenhados por SVG, com distância, voltas e vencedor das etapas já disputadas.</p>
+</div>
+</div>
+<div class="calendar" id="calGrid"></div>
+</div>
+</section>
+
+<section class="block" id="circuitos" aria-labelledby="circTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Circuito em foco</span>
+<h2 id="circTitle" class="mt-2">Lusail International Circuit</h2>
+<p class="muted-d mb-0">Escolha uma pista citada no site: traçado, setores, extensão, voltas, curvas e, quando existir, o mapa oficial.</p>
+</div>
+</div>
+<div id="circuitTabs" role="tablist" aria-label="Escolher circuito"></div>
+<div id="circuitApp" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="block" id="analise" aria-labelledby="anTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Análise de dados</span>
+<h2 id="anTitle" class="mt-2">Temporada em números</h2>
+<p class="muted-d mb-0">Indicadores e gráficos calculados a partir das tabelas do site. Os gráficos acompanham a atualização automática.</p>
+</div>
+</div>
+<div id="kpiGrid"></div>
+<div class="analise-grid">
+<div class="panel-d wide"><h3>Pontos dos 10 primeiros</h3><p class="sub">Cor da barra = cor da equipe.</p><div id="chartPilotos"></div></div>
+<div class="panel-d"><h3>Participação das equipes</h3><p class="sub">Parcela de cada equipe no total de pontos.</p><div id="chartEquipes"></div></div>
+<div class="panel-d"><h3>Vitórias por piloto</h3><p class="sub">Somente pilotos com pelo menos uma vitória.</p><div id="chartVitorias"></div></div>
+</div>
+<div class="cmp-wrap panel-d" aria-labelledby="cmpTitle">
+<h3 id="cmpTitle">Comparador de pilotos</h3>
+<p class="sub">Escolha dois pilotos para comparar posição, pontos, vitórias e rendimento por corrida.</p>
+<div class="cmp-controls">
+<div class="field-d"><label for="cmpA">Piloto A</label><select class="input-d" id="cmpA"></select></div>
+<button class="btn-ghost-d" type="button" id="cmpSwap" aria-label="Trocar os pilotos de lado">⇄ Trocar</button>
+<div class="field-d"><label for="cmpB">Piloto B</label><select class="input-d" id="cmpB"></select></div>
+</div>
+<div id="cmpOut" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<section class="block" id="metodologia" aria-labelledby="mtTitle">
+<div class="shell-container">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Uso acadêmico</span>
+<h2 id="mtTitle" class="mt-2">Fontes e metodologia</h2>
+<p class="muted-d mb-0">Como os dados foram obtidos, como são verificados e como citar este projeto.</p>
+</div>
+</div>
+<div class="method">
+<div class="panel-d">
+<h3>Metodologia</h3>
+<ol>
+<li><strong>Coleta:</strong> classificação, calendário e resultados vêm da API pública Jolpica (compatível com Ergast) quando há conexão; sem conexão, o site usa os dados embutidos no arquivo.</li>
+<li><strong>Notícias:</strong> manchetes lidas de feeds RSS públicos (Motorsport.com, Google Notícias e Formula1.com). O texto é sempre tratado como dado e escapado antes de ir para a página.</li>
+<li><strong>Cálculo do título:</strong> um piloto é campeão quando a vantagem sobre o segundo supera os pontos ainda disponíveis (25 por corrida e 8 por sprint restante).</li>
+<li><strong>Verificação:</strong> a tabela ao lado compara os pontos de cada equipe com a soma dos pontos dos seus pilotos.</li>
+<li><strong>Atualização:</strong> a cada 5 minutos, ou ao tocar em “Atualizar agora”.</li>
+</ol>
+<div class="btn-row-s">
+<button class="btn-ghost-d" type="button" id="expPil">Baixar pilotos (CSV)</button>
+<button class="btn-ghost-d" type="button" id="expCon">Baixar equipes (CSV)</button>
+<button class="btn-ghost-d" type="button" id="expJson">Baixar tudo (JSON)</button>
+</div>
+<h3 class="mt-3">Como citar (ABNT)</h3>
+<p class="abnt" id="abnt"></p>
+<div class="btn-row-s"><button class="btn-ghost-d" type="button" id="btnCopyAbnt">Copiar referência</button></div>
+</div>
+<div class="panel-d">
+<h3>Auditoria dos dados de equipes</h3>
+<p class="sub">Pontos informados para a equipe × soma dos pontos dos pilotos.</p>
+<div class="table-wrap"><table class="table-d"><caption class="sr-only">Comparação entre pontos de equipes e soma dos pilotos</caption>
+<thead><tr><th scope="col">Equipe</th><th scope="col" class="num">Informado</th><th scope="col" class="num">Soma dos pilotos</th><th scope="col" class="num">Situação</th></tr></thead>
+<tbody id="auditBody"></tbody></table></div>
+<p class="muted-d text-xs mt-2">* Equipe que a fonte original não trazia: pontos calculados pela soma dos pilotos. Diferenças indicam dado desatualizado ou piloto que mudou de equipe durante o ano.</p>
+<h3 class="mt-3">Limitações</h3>
+<ul>
+<li>Pilotos sem foto enviada (Yuki Tsunoda) aparecem com ilustração estilizada.</li>
+<li>Os traçados são esquemáticos; para o mapa oficial, veja a imagem abaixo de cada traçado, quando carregar.</li>
+<li>Os números podem divergir da tabela oficial da FIA/Formula 1.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="block" id="jogo" aria-labelledby="gameTitle">
+<div class="shell-container">
+<div class="checker" aria-hidden="true"></div>
+<div class="ticker" role="marquee" aria-label="Manchetes da sua carreira"><div class="ticker-in" id="simTicker"></div></div>
+<div class="sec-head">
+<div>
+<span class="eyebrow">Simulador de carreira</span>
+<h2 id="gameTitle" class="mt-2">Você é o campeão?</h2>
+<p class="muted-d mb-0">Escolha equipe e capacete, decida pneus, desenvolvimento e treino a cada ano, dispute 24 GPs com fins de semana de sprint, chuva e safety car, e veja onde sua carreira fica entre as lendas.</p>
+</div>
+</div>
+<div class="tiers" aria-label="Níveis de carreira">
+<div class="tier"><span>Novato</span><strong>Índice &lt; 75</strong><small>Piloto de grid, sem grandes títulos.</small></div>
+<div class="tier t2"><span>Craque</span><strong>Índice 75–89</strong><small>Vitórias e pelo menos um título.</small></div>
+<div class="tier t3"><span>O Campeão</span><strong>Índice 90–99</strong><small>Vários títulos e vitórias. Raríssimo.</small></div>
+</div>
+<div class="tab-row" role="tablist" aria-label="Modos de jogo"><button class="tab-d" role="tab" id="tabSim" aria-selected="true" aria-controls="simPanel" type="button">Simulador de carreira</button><button class="tab-d" role="tab" id="tabArc" aria-selected="false" aria-controls="arcadePanel" type="button">Mini-jogo: Desvio de Pista</button></div>
+<div id="simPanel" role="tabpanel" aria-labelledby="tabSim">
+<div class="sim-grid">
+<div class="panel-d" id="simSetup">
+<h3>Novo contrato</h3>
+<div id="sSaved" class="saved-box" hidden></div>
+<div class="field-d"><label for="sName">Nome do piloto</label><input class="input-d" id="sName" maxlength="24" value="Arthur Melo" autocomplete="off"></div>
+<div class="field-d helmet-edit"><div id="sHelmet" aria-live="polite"></div><div class="he-fields"><label for="sNum">Número</label><input class="input-d" id="sNum" type="number" min="1" max="99" value="7"><div class="he-colors"><label>Cor 1 <input type="color" id="sC1" value="#e10600" aria-label="Cor principal do capacete"></label><label>Cor 2 <input type="color" id="sC2" value="#ffffff" aria-label="Cor secundária do capacete"></label></div></div></div>
+<div class="field-d"><label for="sTeam">Equipe inicial</label><select class="input-d" id="sTeam"></select><div class="car-meter" aria-hidden="true"><i id="sCar"></i></div><small id="sTeamHint"></small></div>
+<div class="field-d"><label for="sDiff">Dificuldade</label><select class="input-d" id="sDiff"><option value="am">Amador (mais fácil)</option><option value="pro">Pro (mais realista)</option></select></div>
+<div class="field-d"><label for="sMode">Modo</label><select class="input-d" id="sMode"><option value="full">Simulação completa (decida a cada ano)</option><option value="fast">Modo rápido (carreira inteira de uma vez)</option></select></div>
+<div class="btn-row-s"><button class="btn-primary-d" type="button" id="sStart">Assinar contrato</button></div>
+</div>
+<div class="panel-d" id="simPlay" aria-live="polite"><p class="muted-d">Sua carreira começa aos 18 anos e vai até a aposentadoria. Antes de cada temporada: foco de treino, estratégia de pneus e rumo do desenvolvimento do carro.</p></div>
+</div>
+<div class="panel-d mt-3" id="simRank">
+<div class="row between" style="flex-wrap:wrap;gap:8px"><h3 style="margin:0">Top 10 · Maiores carreiras</h3><div class="chips" id="rankFilter" role="group" aria-label="Filtrar ranking" style="margin:0"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="mine" aria-pressed="false">Só as minhas</button></div></div>
+<div class="table-wrap mt-2"><table class="table-d"><caption class="sr-only">Ranking de carreiras</caption><thead><tr><th scope="col" class="num">#</th><th scope="col">Piloto</th><th scope="col" class="num">Índice</th><th scope="col" class="num">Títulos</th><th scope="col" class="num">Vitórias</th></tr></thead><tbody id="rankBody"></tbody></table></div>
+<p class="muted-d text-xs mb-0 mt-1">Lendas com números aproximados, para comparação. Suas carreiras ficam salvas neste navegador.</p>
+</div>
+</div>
+<div id="arcadePanel" role="tabpanel" aria-labelledby="tabArc" hidden>
+<p class="muted-d">Pilote o carro da sua equipe, desvie dos pneus e dos cones e colete as fichas douradas. Setas ou A/D no teclado; no celular, arraste ou use os botões.</p>
+<div class="game-wrap">
+<div class="game-box">
+<canvas id="gameCanvas" width="360" height="560" role="img" aria-label="Área do jogo Desvio de Pista: um carro desvia de obstáculos em uma pista vertical"></canvas>
+<div class="game-over" id="gameOverlay"><strong id="gameMsg">Pronto para largar?</strong><span id="gameSub">Pressione Iniciar ou a tecla Espaço.</span></div>
+</div>
+<div class="game-side panel-d">
+<div class="game-stats" aria-live="off"><div><span>Pontos</span><strong id="gScore">0</strong></div><div><span>Recorde</span><strong id="gBest">0</strong></div><div><span>Vidas</span><strong id="gLives" aria-label="Vidas restantes">♥♥♥</strong></div><div><span>Nível</span><strong id="gLevel">1</strong></div></div>
+<div class="field-d"><label for="gTeam">Sua equipe</label><select class="input-d" id="gTeam"></select></div>
+<div class="btn-row-s"><button class="btn-primary-d" type="button" id="gStart">Iniciar</button><button class="btn-ghost-d" type="button" id="gPause" aria-pressed="false">Pausar</button></div>
+<div class="game-pad" aria-label="Controles de toque"><button class="btn-ghost-d" type="button" id="gLeft" aria-label="Mover para a esquerda">◀</button><button class="btn-ghost-d" type="button" id="gRight" aria-label="Mover para a direita">▶</button></div>
+<p class="muted-d text-xs mb-0">Cone ou pneu = perde uma vida. Ficha = +25 pontos. A velocidade sobe a cada 150 pontos. O recorde fica salvo neste navegador.</p>
+<p class="sr-only" id="gLive" role="status" aria-live="polite"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="block" id="contato" aria-labelledby="ctTitle">
+<div class="shell-container" style="max-width: 720px;">
+<div class="sec-head">
+<div>
+<span class="eyebrow">Fale conosco</span>
+<h2 id="ctTitle" class="mt-2">Contato</h2>
+<p class="muted-d mb-0">Envie sugestões ou dúvidas sobre o projeto. Nenhuma mensagem é enviada a terceiros nesta demonstração.</p>
+</div>
+</div>
+<form id="contactForm" novalidate class="card-d" style="padding:20px;">
+<div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="field-d">
+<label for="cNome">Nome</label>
+<input class="input-d" id="cNome" name="nome" required autocomplete="name" aria-describedby="cNomeErr cNomeH">
+<small id="cNomeH">Como você gostaria de ser chamado.</small>
+<span class="err" id="cNomeErr"></span>
+</div>
+<div class="field-d">
+<label for="cEmail">E-mail</label>
+<input class="input-d" id="cEmail" name="email" type="email" required autocomplete="email" aria-describedby="cEmailErr cEmailH">
+<small id="cEmailH">Usaremos apenas para responder sua mensagem.</small>
+<span class="err" id="cEmailErr"></span>
+</div>
+<div class="field-d">
+<label for="cMsg">Mensagem</label>
+<textarea class="input-d" id="cMsg" name="mensagem" rows="5" maxlength="500" required aria-describedby="cMsgErr cMsgCount"></textarea>
+<div class="row between"><small>Conte o que você precisa.</small><small id="cMsgCount">0/500</small></div>
+<span class="err" id="cMsgErr"></span>
+</div>
+<button class="btn-primary-d" type="submit">Enviar mensagem</button>
+<p id="contactOk" role="status" class="mt-2" style="color:#b7ffd5;" hidden>Mensagem recebida. Obrigado pelo contato!</p>
+</form>
+</div>
+</section>
+
+</main>
+
+<footer class="block" style="border-top:1px solid #262a33; padding-bottom:40px;">
+<div class="shell-container">
+<svg class="footer-art" viewBox="0 0 800 44" preserveAspectRatio="none" role="img" aria-label="Faixa de linha de chegada quadriculada">
+<defs><pattern id="chk" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#f1f1f3"/><rect width="11" height="11" fill="#0b0c0f"/><rect x="11" y="11" width="11" height="11" fill="#0b0c0f"/></pattern></defs>
+<rect width="800" height="44" fill="url(#chk)"/>
+</svg>
+<div class="foot">
+<div>
+<img src="data:image/png;base64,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" alt="Logo da Fórmula 1" width="108" height="27" style="height:27px;width:auto;display:block;margin-bottom:10px"><h3>PADDOCK26</h3>
+<p class="muted-d text-sm">Feito por Arthur Melo como exercício de front-end e acessibilidade.</p>
+<p class="muted-d text-xs">© 2026 Paddock 26. Projeto independente de demonstração, sem vínculo com Formula 1, FIA ou equipes.</p>
+<p class="legal-note"><strong>Aviso legal:</strong> Retratos e logo fornecidos pelo autor do projeto, usados com finalidade acadêmica e sem fins comerciais. Marcas e imagens pertencem aos seus titulares. Os mapas oficiais de circuito, quando exibidos, vêm do Wikimedia Commons; consulte a página de cada arquivo para autoria e licença.</p>
+</div>
+<div>
+<h3>Fontes</h3>
+<ul>
+<li><a href="#noticias">F1Mania · 01/11/2026 e 31/10/2026</a></li>
+<li><a href="#noticias">Crash.net · 21/11/2026</a></li>
+<li><a href="#noticias">Silverstone · 26/11/2026</a></li>
+<li><a href="#noticias">Formula 1 · 23/11/2026</a></li>
+<li><a href="#noticias">O POVO · 26/11/2026</a></li>
+<li><a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">API Jolpica F1 (atualização automática)</a></li>
+<li><a href="#metodologia">Metodologia e auditoria dos dados</a></li>
+</ul>
+</div>
+<div>
+<h3>Navegação</h3>
+<ul>
+<li><a href="#inicio">Início</a></li>
+<li><a href="#classificacao">Classificação</a></li>
+<li><a href="#calendario">Calendário</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+
+<div class="a11y-panel">
+<button class="a11y-toggle" type="button" id="a11yToggle" aria-expanded="false" aria-controls="a11yMenu">Acessibilidade</button>
+<div class="a11y-menu" id="a11yMenu" role="region" aria-label="Opções de acessibilidade">
+<p class="text-sm font-semibold m-0 mb-2">Tamanho do texto</p>
+<div class="a11y-row">
+<button type="button" data-a11y="size" data-val="1" aria-pressed="true">A</button>
+<button type="button" data-a11y="size" data-val="2" aria-pressed="false">A+</button>
+<button type="button" data-a11y="size" data-val="3" aria-pressed="false">A++</button>
+</div>
+<button type="button" data-a11y="contrast" aria-pressed="false">Alto contraste</button>
+<button type="button" data-a11y="gray" aria-pressed="false">Escala de cinza</button>
+<button type="button" data-a11y="dyslexia" aria-pressed="false">Fonte para dislexia</button>
+<button type="button" data-a11y="underline" aria-pressed="false">Sublinhar links</button>
+<button type="button" data-a11y="motion" aria-pressed="false">Reduzir movimento</button>
+<button type="button" id="a11yReset">Redefinir</button>
+</div>
+</div>
+
+<button class="to-top" type="button" id="toTop">↑ Topo</button>
+<div class="toast-live" id="liveMsg" role="status" aria-live="polite"></div>
+
+<dialog class="dlg" id="dlgLogin">
+<div class="dlg-in">
+<h2>Entrar</h2>
+<p class="muted-d text-sm">Acesso de demonstração.</p>
+<div class="demo-note">Aviso: esta é uma demonstração. Os dados ficam apenas no seu navegador (localStorage).</div>
+<form id="loginForm" novalidate>
+<div class="field-d"><label for="lEmail">E-mail</label><input class="input-d" id="lEmail" type="email" autocomplete="email" required><span class="err" id="lErr"></span></div>
+<div class="field-d"><label for="lPass">Senha</label><input class="input-d" id="lPass" type="password" autocomplete="current-password" required></div>
+<div class="row gap-2 mt-2">
+<button class="btn-primary-d" type="submit">Entrar</button>
+<button class="btn-ghost-d" type="button" id="goCreate">Criar conta</button>
+<button class="btn-ghost-d" type="button" id="goRecover">Esqueci a senha</button>
+</div>
+</form>
+<div class="row mt-3" style="justify-content:flex-end;"><button class="btn-ghost-d" type="button" data-close>Fechar</button></div>
+</div>
+</dialog>
+
+<dialog class="dlg" id="dlgCreate">
+<div class="dlg-in">
+<h2>Criar conta</h2>
+<div class="demo-note">Demonstração: a conta é salva somente neste navegador.</div>
+<form id="createForm" novalidate>
+<div class="field-d"><label for="cuNome">Nome</label><input class="input-d" id="cuNome" required autocomplete="name"></div>
+<div class="field-d"><label for="cuEmail">E-mail</label><input class="input-d" id="cuEmail" type="email" required autocomplete="email"><small>Ex.: nome@exemplo.com</small></div>
+<div class="field-d"><label for="cuPass">Senha (mín. 6 caracteres)</label><input class="input-d" id="cuPass" type="password" minlength="6" required autocomplete="new-password"></div>
+<button class="btn-primary-d" type="submit">Criar conta</button>
+</form>
+<div class="row mt-3" style="justify-content:flex-end;"><button class="btn-ghost-d" type="button" data-close>Fechar</button></div>
+</div>
+</dialog>
+
+<dialog class="dlg" id="dlgRecover">
+<div class="dlg-in">
+<h2>Recuperar senha</h2>
+<div class="demo-note">Demonstração: nenhum e-mail real é enviado.</div>
+<form id="recoverForm" novalidate>
+<div class="field-d"><label for="rEmail">E-mail cadastrado</label><input class="input-d" id="rEmail" type="email" required autocomplete="email"><small>Enviaremos um link de redefinição de exemplo.</small></div>
+<button class="btn-primary-d" type="submit">Enviar link</button>
+</form>
+<div class="row mt-3" style="justify-content:flex-end;"><button class="btn-ghost-d" type="button" data-close>Fechar</button></div>
+</div>
+</dialog>
+
+<script src="js/imagens-base64.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
